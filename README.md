@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Local Business Digital Marketplace — MEN Stack
 
 A starter full-stack marketplace built with MongoDB, Express.js, Node.js, EJS, Bootstrap and plain JavaScript.
@@ -67,3 +68,6 @@ This is an educational MVP scaffold, not a production-certified commerce system.
 - `src/middleware/` — login and role access checks
 - `src/views/` — EJS pages
 - `public/` — CSS and browser JavaScript
+=======
+# digital-marketing
+>>>>>>> 088e7300b877a39e003b588db7a2f5edc72ae462

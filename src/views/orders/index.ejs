@@ -1,0 +1,17 @@
+<%- include("../partials/header", { title }) %>
+<h1 class="h2 mb-4">Orders</h1>
+<% if (!orders.length) { %><div class="empty-state p-5 text-center"><h2 class="h5">No orders yet</h2><a href="/products" class="btn btn-success mt-2">Browse products</a></div><% } %>
+<div class="vstack gap-3">
+<% orders.forEach(order => { %>
+  <div class="card"><div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between gap-2"><div><h2 class="h5 mb-1">Order #<%= String(order._id).slice(-8).toUpperCase() %></h2><p class="small text-secondary mb-2"><%= order.createdAt.toLocaleString() %><% if (order.customer) { %> · <%= order.customer.name %><% } %></p></div><span class="badge <%= order.status === 'Delivered' ? 'text-bg-success' : order.status === 'Cancelled' ? 'text-bg-danger' : 'text-bg-primary' %> fs-6 align-self-start"><%= order.status %></span></div>
+    <ul class="mb-3"><% order.items.forEach(item => { %><li><%= item.name %> × <%= item.quantity %> — ₹<%= (item.price * item.quantity).toFixed(2) %></li><% }) %></ul>
+    <p class="mb-1"><strong>Total:</strong> ₹<%= order.total.toFixed(2) %></p>
+    <p class="small text-secondary">Payment: <%= order.paymentMethod === "cash_on_delivery" ? "Cash on Delivery" : "Pay at Shop" %> · Address/pickup: <%= order.deliveryAddress %></p>
+    <% if (currentUser && (currentUser.role === "vendor" || currentUser.role === "admin") && !["Delivered","Cancelled"].includes(order.status)) { %>
+      <form action="/orders/<%= order._id %>/status" method="POST" class="d-flex flex-wrap gap-2"><select class="form-select form-select-sm" name="status" style="max-width:180px"><option value="Confirmed">Confirmed</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select><button class="btn btn-sm btn-outline-success">Update status</button></form>
+    <% } %>
+  </div></div>
+<% }) %>
+</div>
+<%- include("../partials/footer") %>

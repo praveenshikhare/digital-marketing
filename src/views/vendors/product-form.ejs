@@ -1,0 +1,14 @@
+<%- include("../partials/header", { title }) %>
+<div class="form-panel mx-auto" style="max-width:760px">
+  <h1 class="h3 mb-4"><%= product ? "Edit product" : "Add a product" %></h1>
+  <form action="<%= product ? '/vendor/products/' + product._id + '?_method=PUT' : '/vendor/products' %>" method="POST" class="row g-3">
+    <div class="col-md-8"><label class="form-label">Product name *</label><input class="form-control" name="name" value="<%= product ? product.name : '' %>" required maxlength="120"></div>
+    <div class="col-md-4"><label class="form-label">Price (₹) *</label><input class="form-control" type="number" name="price" min="0" step="0.01" value="<%= product ? product.price : '' %>" required></div>
+    <div class="col-md-6"><label class="form-label">Category *</label><select class="form-select" name="category" required><option value="">Choose...</option><% categories.forEach(c => { %><option value="<%= c %>" <%= product && product.category === c ? "selected" : "" %>><%= c %></option><% }) %></select></div>
+    <div class="col-md-6"><label class="form-label">Stock quantity</label><input class="form-control" type="number" name="stock" min="0" step="1" value="<%= product ? product.stock : 0 %>"></div>
+    <div class="col-12"><label class="form-label">Image URL (optional)</label><input class="form-control" type="url" name="imageUrl" value="<%= product ? product.imageUrl : '' %>" placeholder="https://example.com/product.jpg"><div class="form-text">This starter uses an image URL. Cloudinary uploads can be added next.</div></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="4"><%= product ? product.description : '' %></textarea></div>
+    <div class="col-12 d-flex gap-2"><button class="btn btn-success btn-lg">Save product</button><a class="btn btn-outline-secondary btn-lg" href="/vendor">Cancel</a></div>
+  </form>
+</div>
+<%- include("../partials/footer") %>

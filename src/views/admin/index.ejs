@@ -1,0 +1,12 @@
+<%- include("../partials/header", { title }) %>
+<h1 class="h2 mb-4">Admin dashboard</h1>
+<div class="row g-3 mb-4">
+  <% [["Users",stats.users],["Vendor applications",stats.vendors],["Pending approval",stats.pendingVendors],["Products",stats.products],["Orders",stats.orders]].forEach(stat => { %>
+    <div class="col-6 col-lg"><div class="stat-card p-3 h-100"><div class="text-secondary small"><%= stat[0] %></div><div class="display-6 fw-bold"><%= stat[1] %></div></div></div>
+  <% }) %>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4">Vendor applications</h2><a href="/admin/products" class="btn btn-outline-dark">Manage products</a></div>
+<div class="table-responsive bg-white rounded-3 border"><table class="table align-middle mb-0"><thead><tr><th>Shop</th><th>Owner</th><th>Locality</th><th>Category</th><th>Status</th><th>Review</th></tr></thead><tbody>
+<% vendors.forEach(v => { %><tr><td><strong><%= v.shopName %></strong><div class="small text-secondary"><%= v.phone %></div></td><td><%= v.user ? v.user.name : "Deleted user" %><div class="small text-secondary"><%= v.user ? v.user.email : "" %></div></td><td><%= v.locality %></td><td><%= v.category %></td><td><span class="badge text-bg-light"><%= v.status %></span></td><td><form action="/admin/vendors/<%= v._id %>/status" method="POST" class="d-flex gap-1"><select name="status" class="form-select form-select-sm"><option value="approved">Approve</option><option value="rejected">Reject</option><option value="pending">Pending</option></select><button class="btn btn-sm btn-success">Save</button></form></td></tr><% }) %>
+</tbody></table></div>
+<%- include("../partials/footer") %>

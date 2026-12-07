@@ -1,0 +1,6 @@
+<%- include("../partials/header", { title }) %>
+<h1 class="h2 mb-4">Manage all products</h1>
+<div class="table-responsive bg-white rounded-3 border"><table class="table align-middle mb-0"><thead><tr><th>Product</th><th>Shop</th><th>Price</th><th>Visibility</th><th>Action</th></tr></thead><tbody>
+<% products.forEach(p => { %><tr><td><%= p.name %><div class="small text-secondary"><%= p.category %></div></td><td><%= p.vendor ? p.vendor.shopName : "Unknown" %></td><td>₹<%= p.price.toFixed(2) %></td><td><%= p.isActive ? "Visible" : "Hidden" %></td><td><form action="/admin/products/<%= p._id %>/toggle" method="POST"><button class="btn btn-sm btn-outline-primary"><%= p.isActive ? "Hide" : "Show" %></button></form></td></tr><% }) %>
+</tbody></table></div>
+<%- include("../partials/footer") %>

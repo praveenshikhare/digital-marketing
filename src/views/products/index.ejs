@@ -1,0 +1,41 @@
+<%- include("../partials/header", { title }) %>
+<section class="hero p-4 p-md-5 mb-4 rounded-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <p class="text-uppercase small fw-bold mb-2">Your town, all in one place</p>
+      <h1 class="display-5 fw-bold">Find it nearby. Buy it locally.</h1>
+      <p class="lead mb-0">Discover products from local shops and home-based businesses.</p>
+    </div>
+    <div class="col-lg-4 text-lg-end"><a class="btn btn-dark btn-lg" href="/become-vendor">List your shop</a></div>
+  </div>
+</section>
+<form class="row g-2 mb-4" action="/products" method="GET">
+  <div class="col-md-5"><input class="form-control form-control-lg" name="q" placeholder="Search products..." value="<%= filters.q || '' %>"></div>
+  <div class="col-md-3">
+    <select class="form-select form-select-lg" name="category">
+      <option value="">All categories</option>
+      <% categories.forEach(category => { %><option value="<%= category %>" <%= filters.category === category ? "selected" : "" %>><%= category %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-md-2"><input class="form-control form-control-lg" type="number" min="0" step="1" name="maxPrice" placeholder="Max ₹" value="<%= filters.maxPrice || '' %>"></div>
+  <div class="col-md-2 d-grid"><button class="btn btn-success btn-lg">Search</button></div>
+</form>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0">Local products</h2><span class="text-secondary small"><%= products.length %> result(s)</span></div>
+<div class="row g-4">
+  <% products.forEach(product => { %>
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card h-100">
+        <% if (product.imageUrl) { %><img class="card-img-top product-image" src="<%= product.imageUrl %>" alt="<%= product.name %>" loading="lazy"><% } else { %><div class="product-placeholder">Local product</div><% } %>
+        <div class="card-body d-flex flex-column">
+          <span class="badge text-bg-light align-self-start mb-2"><%= product.category %></span>
+          <h3 class="h6"><a class="product-link" href="/products/<%= product._id %>"><%= product.name %></a></h3>
+          <p class="small text-secondary mb-2"><%= product.vendor.shopName %> · <%= product.vendor.locality %></p>
+          <div class="fw-bold fs-5 mt-auto mb-3">₹<%= product.price.toFixed(2) %></div>
+          <a class="btn btn-outline-success" href="/products/<%= product._id %>">View product</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% if (!products.length) { %><div class="empty-state text-center p-5 mt-3"><h3 class="h5">No products found</h3><p class="text-secondary">Try another search or check back later.</p></div><% } %>
+<%- include("../partials/footer") %>
